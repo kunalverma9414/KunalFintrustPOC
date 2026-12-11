@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Business_Registration_Number__c</fullName>
+    <description>Business Loan registration reference for training. Fictional values only. Optional, not unique, not external ID.</description>
+    <externalId>false</externalId>
+    <label>Business Registration Number</label>
+    <length>80</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

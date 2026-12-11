@@ -1,0 +1,9 @@
+<template>
+    <template lwc:if={hasRows}>
+        <lightning-datatable key-field="id" data={displayRows} columns={columns}
+            hide-checkbox-column onrowaction={handleRowAction}></lightning-datatable>
+    </template>
+    <template lwc:else><div class="slds-align_absolute-center slds-p-around_x-large" role="status">
+        No accessible loan applications match these filters. Try another search.
+    </div></template>
+</template>

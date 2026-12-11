@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FT_Customer_Opportunity_Match</fullName>
+    <active>true</active>
+    <description>When both lookups are populated, Customer must equal Opportunity Account. Blank lookups remain allowed.</description>
+    <errorConditionFormula>AND(NOT(ISBLANK(Customer__c)), NOT(ISBLANK(Opportunity__c)), Customer__c &lt;&gt; Opportunity__r.AccountId)</errorConditionFormula>
+    <errorMessage>Customer must match the Account on the selected Opportunity. Select a matching Customer or Opportunity.</errorMessage>
+</ValidationRule>

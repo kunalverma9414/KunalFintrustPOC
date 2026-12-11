@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FT_Documents_Before_Approval</fullName>
+    <active>true</active>
+    <description>Training rule: Approved requires at least one checklist document and all entered documents verified. Does not enforce required document types.</description>
+    <errorConditionFormula>AND(ISPICKVAL(Loan_Status__c, &quot;Approved&quot;), NOT(All_Documents_Verified__c))</errorConditionFormula>
+    <errorMessage>Before approval, add at least one Loan Document and mark every listed document as Verified.</errorMessage>
+</ValidationRule>

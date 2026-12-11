@@ -1,0 +1,27 @@
+<template>
+    <lightning-card title="FinTrust Loan Dashboard" icon-name="standard:financial_account">
+        <div class="dashboard">
+            <div class="intro"><p class="eyebrow">FINTRUST FINANCE</p>
+                <h2>Loan portfolio</h2><p>Review applications and document readiness.</p></div>
+            <form onsubmit={handleSubmit} class="filters">
+                <lightning-input type="search" label="Application number or customer" maxlength="80"
+                    value={searchTerm} onchange={handleSearch} placeholder="Search applications"></lightning-input>
+                <lightning-combobox label="Loan type" value={loanType} options={typeOptions}
+                    onchange={handleType}></lightning-combobox>
+                <lightning-combobox label="Loan status" value={loanStatus} options={statusOptions}
+                    onchange={handleStatus}></lightning-combobox>
+                <div class="actions"><lightning-button type="submit" label="Search" variant="brand"></lightning-button>
+                    <lightning-button label="Reset" onclick={handleReset}></lightning-button></div>
+            </form>
+            <template lwc:if={filterError}><p role="status" class="notice">{filterError}</p></template>
+            <p class="summary" aria-live="polite">{summary}</p>
+            <template lwc:if={hasMore}><p class="notice" role="status">Showing the first 200 matching applications. Refine your search or filters.</p></template>
+            <div class="table" aria-busy={busy}>
+                <template lwc:if={isLoading}><lightning-spinner alternative-text="Loading loan applications" size="small"></lightning-spinner></template>
+                <template lwc:elseif={error}><div role="alert" class="error"><p>{error}</p>
+                    <lightning-button label="Try again" onclick={loadLoans}></lightning-button></div></template>
+                <template lwc:else><c-fin-trust-loan-table rows={rows} onopenloan={handleOpen}></c-fin-trust-loan-table></template>
+            </div>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FT_Freeze_Review_Terms</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(NOT(ISNEW()),NOT(ISPICKVAL(PRIORVALUE(Loan_Status__c),&quot;Draft&quot;)),OR(ISCHANGED(Loan_Type__c),ISCHANGED(Requested_Amount__c),ISCHANGED(Customer__c),ISCHANGED(Opportunity__c),ISCHANGED(OwnerId)))</errorConditionFormula>
+    <errorMessage>Loan terms and ownership are frozen after submission.</errorMessage>
+</ValidationRule>

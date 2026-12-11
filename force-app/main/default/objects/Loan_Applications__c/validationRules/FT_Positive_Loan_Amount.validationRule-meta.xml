@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FT_Positive_Loan_Amount</fullName>
+    <active>true</active>
+    <description>Training rule. Draft may omit amount; entered amounts must be positive. Other statuses require an amount.</description>
+    <errorConditionFormula>OR(AND(NOT(ISBLANK(Requested_Amount__c)), Requested_Amount__c &lt;= 0), AND(NOT(ISPICKVAL(Loan_Status__c, &quot;Draft&quot;)), ISBLANK(Requested_Amount__c)))</errorConditionFormula>
+    <errorMessage>Enter a Requested Amount greater than zero. Only Draft applications may leave the amount blank.</errorMessage>
+</ValidationRule>

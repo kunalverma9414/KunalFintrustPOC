@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FT_No_Future_Application_Date</fullName>
+    <active>true</active>
+    <description>Training rule: Application Date may be blank but cannot be after TODAY().</description>
+    <errorConditionFormula>AND(NOT(ISBLANK(Application_Date__c)), Application_Date__c &gt; TODAY())</errorConditionFormula>
+    <errorMessage>Application Date cannot be in the future. Enter today or an earlier date.</errorMessage>
+</ValidationRule>

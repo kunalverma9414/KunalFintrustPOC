@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FT_Required_Documents_Ready__c</fullName>
+    <formula>AND(FT_Verified_Identity__c &gt; 0, FT_Verified_Income__c &gt; 0, FT_Verified_Address__c &gt; 0, All_Documents_Verified__c, OR(ISPICKVAL(Loan_Type__c,&quot;Personal Loan&quot;), AND(ISPICKVAL(Loan_Type__c,&quot;Home Loan&quot;), FT_Verified_Property__c &gt; 0), AND(ISPICKVAL(Loan_Type__c,&quot;Business Loan&quot;), FT_Verified_Business__c &gt; 0)))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>FT Required Documents Ready</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>
